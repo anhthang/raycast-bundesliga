@@ -13,6 +13,7 @@ import {
   isLive,
 } from "../utils";
 import {
+  getLiveStatus,
   OpenCommandAction,
   RefreshAction,
   useMatchRefresh,
@@ -40,12 +41,7 @@ const describe = (match: Match) => {
     return {
       title: formatScore(match),
       status: {
-        value:
-          match.matchStatus === "HALF"
-            ? "HT"
-            : match.minuteOfPlay?.minute
-              ? `${match.minuteOfPlay.minute}'`
-              : "Live",
+        value: getLiveStatus(match, { short: true }),
         color: Color.Red,
       },
     };

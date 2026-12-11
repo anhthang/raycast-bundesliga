@@ -49,6 +49,14 @@ export const getNextMatch = async (club: string): Promise<Matchday | null> => {
   return pick(await getFixtures(BUNDESLIGA, matchday + 1)) ?? null;
 };
 
+// What a match in play is at: half-time, the minute, or, before the feed gives a minute, that it has started.
+export const getLiveStatus = (match: Matchday, { short = false } = {}) => {
+  if (match.matchStatus === "HALF") return short ? "HT" : "Half-time";
+  if (match.minuteOfPlay?.minute) return `${match.minuteOfPlay.minute}'`;
+
+  return short ? "Live" : "Kick-off";
+};
+
 /**
  * While a widget's card is visible, reloads it when the next of these matches kicks off, then every minute while one
  * is in play. Raycast keeps a visible widget running, so the timers last until the card is hidden.
