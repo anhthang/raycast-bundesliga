@@ -7,10 +7,8 @@
 - Added the Matchday widget, with every match of the current matchday, live scores and kick-off times.
 - Added the My Club widget, with your favorite club's position, points, next match and season record.
 - Added a Favorite Club preference that League Table and My Club follow.
-
-## [Enhanced User Experience] - {PR_MERGE_DATE}
-
 - Added a new preference to customize the app state ID, along with detailed instructions for obtaining this value.
+- Fixed Fixtures & Results offering to go past matchday 34, the last of the season.
 
 ## [API Updates & UI Refinements] - 2024-09-24
 
