@@ -1,5 +1,13 @@
 # Bundesliga Changelog
 
+## [Matchday Widgets] - {PR_MERGE_DATE}
+
+- Added the Next Match widget, which counts down to the next Bundesliga match, of every club or the one you choose, and shows the score live while it's played.
+- Added the League Table widget, with your favorite club highlighted and kept on the card.
+- Added the Matchday widget, with every match of the current matchday, live scores and kick-off times.
+- Added the My Club widget, with your favorite club's position, points, next match and season record.
+- Added a Favorite Club preference that League Table and My Club follow.
+
 ## [Enhanced User Experience] - {PR_MERGE_DATE}
 
 - Added a new preference to customize the app state ID, along with detailed instructions for obtaining this value.
