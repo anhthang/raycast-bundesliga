@@ -1,4 +1,4 @@
-import { getPreferenceValues } from "@raycast/api";
+import { Cache, getPreferenceValues } from "@raycast/api";
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import {
   Broadcast,
@@ -43,6 +43,25 @@ function load(html: string, keyContains: string) {
 
   return data[keys[keys.length - 1]];
 }
+
+const cache = new Cache();
+// Widgets shown together, and their polling while a match is on, ask for the same pages within moments of each other:
+// reuse a page's data for this long instead of downloading it again.
+const PAGE_TTL_MS = 45 * 1000;
+
+const getPageData = async <T>(url: string, keyContains: string): Promise<T> => {
+  const cached = cache.get(url);
+  if (cached) {
+    const { at, data } = JSON.parse(cached);
+    if (Date.now() - at < PAGE_TTL_MS) return data;
+  }
+
+  const resp = await axios({ method: "get", url, headers });
+  const data = load(resp.data, keyContains);
+  cache.set(url, JSON.stringify({ at: Date.now(), data }));
+
+  return data;
+};
 
 // The club list takes the DFL season id (such as DFL-SEA-0001KA), which the date can't give, so it reads the config;
 // the pages use the season's name, which currentSeasonName works out without a request.
@@ -106,16 +125,12 @@ export const currentSeasonName = (): string => {
 };
 
 export const getTable = async (competition: string): Promise<Entry[]> => {
-  const config: AxiosRequestConfig = {
-    method: "get",
-    url: `https://www.bundesliga.com/en/${competition}/table`,
-    headers,
-  };
+  const table = await getPageData<{ entries: Entry[] }>(
+    `https://www.bundesliga.com/en/${competition}/table`,
+    "liveTable",
+  );
 
-  const resp = await axios(config);
-  const data = load(resp.data, "liveTable");
-
-  return data.entries;
+  return table.entries;
 };
 
 export const getFixtures = async (
@@ -126,14 +141,7 @@ export const getFixtures = async (
     ? `https://www.bundesliga.com/en/${competition}/matchday/${currentSeasonName()}/${matchday}`
     : `https://www.bundesliga.com/en/${competition}/matchday`;
 
-  const config: AxiosRequestConfig = {
-    method: "get",
-    url,
-    headers,
-  };
-
-  const resp = await axios(config);
-  return load(resp.data, "matchesmatchday");
+  return getPageData(url, "matchesmatchday");
 };
 
 export const getMatch = async (
