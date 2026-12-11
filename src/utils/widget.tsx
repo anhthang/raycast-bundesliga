@@ -65,7 +65,10 @@ export const useMatchRefresh = (
   matches: Matchday[],
   revalidate: () => void,
 ) => {
-  const key = matches.map((m) => `${m.matchId}:${m.matchStatus}`).join();
+  // The kick-off time is part of the key, so a time set or moved later re-arms the timers.
+  const key = matches
+    .map((m) => `${m.matchId}:${m.matchStatus}:${m.plannedKickOff ?? ""}`)
+    .join();
 
   useEffect(() => {
     const now = Date.now();
