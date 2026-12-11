@@ -49,16 +49,24 @@ export default function NextMatch() {
     </ActionPanel>
   );
 
+  // No match yet, or none to show: stay on the Status template the card mostly uses, carrying the message.
   if (!match) {
+    const [title, subtitle] = isLoading
+      ? ["Next Match", undefined]
+      : error
+        ? ["Couldn't Load Fixtures", error.message]
+        : [
+            "No Upcoming Matches",
+            "The fixtures for next season aren't out yet.",
+          ];
+
     return (
-      <Widget.Timer isLoading={isLoading} title="" actions={actions}>
-        <Widget.EmptyState
-          title={error ? "Couldn't Load Fixtures" : "No Upcoming Matches"}
-          subtitle={
-            error?.message ?? "The fixtures for next season aren't out yet."
-          }
-        />
-      </Widget.Timer>
+      <Widget.Status
+        isLoading={isLoading}
+        title={title}
+        subtitle={subtitle}
+        actions={actions}
+      />
     );
   }
 
