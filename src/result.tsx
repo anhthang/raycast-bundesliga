@@ -6,7 +6,7 @@ import { getBroadcasters, getFixtures } from "./api";
 import Match from "./components/match";
 import { Broadcast } from "./types";
 import { Matchday } from "./types/firebase";
-import { convertToLocalTime } from "./utils";
+import { convertToLocalTime, TOTAL_MATCHDAYS } from "./utils";
 
 export default function Fixture() {
   const [competition, setCompetition] = useState<string>("bundesliga");
@@ -168,7 +168,7 @@ export default function Fixture() {
                             }}
                           />
                         )}
-                        {match.matchday < 36 && (
+                        {match.matchday < TOTAL_MATCHDAYS && (
                           <Action
                             title={`Matchday ${match.matchday + 1}`}
                             icon={Icon.ArrowRightCircle}
