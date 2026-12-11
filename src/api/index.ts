@@ -1,6 +1,5 @@
 import { getPreferenceValues } from "@raycast/api";
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
-import * as cheerio from "cheerio";
 import {
   Broadcast,
   Broadcasts,
@@ -26,13 +25,15 @@ const headers = {
 
 // Reads the data the page embeds in its app state. Throws when the page has none, as when the Application State ID is
 // wrong, or lacks the requested data, so the caller reports it.
+// Pages run to about 800 KB, so it reads the one script tag that holds the state instead of parsing the whole page.
 function load(html: string, keyContains: string) {
-  const $ = cheerio.load(html);
-  const state = $(`#${appstateid}`).html();
-  if (!state) {
+  const tag = html.indexOf(`id="${appstateid}"`);
+  if (tag < 0) {
     throw new Error(`No "${appstateid}" data on the page`);
   }
 
+  const start = html.indexOf(">", tag) + 1;
+  const state = html.slice(start, html.indexOf("</script>", start));
   const data = JSON.parse(state.replace(/&q;/g, '"').replace(/&s;/g, "'"));
 
   const keys = Object.keys(data).filter((k) => k.includes(keyContains));
