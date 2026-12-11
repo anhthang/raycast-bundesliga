@@ -7,6 +7,7 @@ import {
   BUNDESLIGA,
   formatScore,
   getKickoffDate,
+  getMatchStatusIcon,
   getMatchUrl,
   isFinished,
   isLive,
@@ -58,14 +59,6 @@ const describe = (match: Match) => {
   };
 };
 
-const statusIcon = (match: Match) => {
-  if (isLive(match)) return { source: Icon.Livestream, tintColor: Color.Red };
-  if (isFinished(match))
-    return { source: Icon.CheckCircle, tintColor: Color.Green };
-
-  return getKickoffDate(match) ? Icon.Calendar : Icon.Clock;
-};
-
 export default function Matchday() {
   const {
     data: matches = [],
@@ -99,7 +92,7 @@ export default function Matchday() {
             key={match.matchId}
             id={match.matchId}
             title={title}
-            icon={statusIcon(match)}
+            icon={getMatchStatusIcon(match)}
             accessories={[
               {
                 text: status,
