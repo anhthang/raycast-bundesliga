@@ -166,6 +166,7 @@
       "description": "Key identifier for the data to be displayed by the extension. Checkout the README for a step-by-step guide on how to obtain this value.",
       "required": false,
       "type": "textfield",
+      "placeholder": "ng-state",
       "default": "ng-state"
     },
     {
